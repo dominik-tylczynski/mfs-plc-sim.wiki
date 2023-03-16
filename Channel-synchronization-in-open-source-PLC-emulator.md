@@ -41,5 +41,27 @@ Style.SYEN-R.=0,0,255,B
 Style.SYEN-A.=0,0,255,I
 ```
 
+First, I have activated the synchronization for the LMS1 CONSYS 1 communication channel. The channel is stopped
+![](https://github.com/dominik-tylczynski/mfs-plc-sim/blob/master/assets/Screenshot_2023-01-16_15-00-44%20(1).png)
+
+Now, the channel is started from /SCWM/MON, node _Material Flow System -> Communication Channel_. The channel status is set to A indicating synchronization being executed. That sends the **SYES** telegram from SAP EWM MFS
+![](https://github.com/dominik-tylczynski/mfs-plc-sim/blob/master/assets/Screenshot_2023-01-16_15-01-30%20(1).png)
+
+Next, the **SYBE** telegram is sent to SAP EWM MFS indicating the beginning of the synchronization
+![](https://github.com/dominik-tylczynski/mfs-plc-sim/blob/master/assets/Screenshot_2023-01-16_15-02-39%20(1).png)
+
+The communication channel status is not changed by the **SYBE** telegram, as it is only the beginning of the synchronization. The synchronization is concluded with the **SYEN** telegram sent to SAP EWM MFS
+![](https://github.com/dominik-tylczynski/mfs-plc-sim/blob/master/assets/Screenshot_2023-01-16_15-06-05%20(1).png)
+
+The **SYEN** telegram updates the status of the communication channel to **B**, indicating successful synchronization
+![](https://github.com/dominik-tylczynski/mfs-plc-sim/blob/master/assets/Screenshot_2023-01-16_15-07-46%20(1).png)
+
+Now the channel is connected and synchronized. The **LIFE** telegrams start flowing and the channel is ready for regular communication
+![](https://github.com/dominik-tylczynski/mfs-plc-sim/blob/master/assets/Screenshot_2023-01-16_15-08-47%20(1).png)
+
+
+
+
+
 
 
